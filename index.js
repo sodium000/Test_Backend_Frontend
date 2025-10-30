@@ -30,9 +30,19 @@ const client = new MongoClient(uri, {
         const userDb = client.db("userDb")
         const userCollection = userDb.collection('users')
 
+        // getData from mongodb
+        app.get("/users",async (req,res)=>{
+          const cursor = userCollection.find();
+          const alldata = await cursor.toArray();
+          res.send(alldata)
+        })
+
+        
+        // add databse
         app.post('/users',async (req,res)=>{
           const NewUser = req.body
           const result = await userCollection.insertOne(NewUser);
+          console.log(result)
           res.send(result);
         
         })
